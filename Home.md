@@ -30,6 +30,25 @@ Superstructure for chunks is, if thought of as JSON content (which is likely to 
                 ^^^ all existing values for column #1 (no entry for 'missing')
 ```
 
+### Column types
 
+For scalar uniform columns (ones where all existing values are of same primitive type), types defined are:
+
+* `s`: `String`
+* `b`: `boolean`
+* Integer types: `i`/`l`/`I` (32-bit `int`, 64-bit `long`, `BigInteger`)
+* Floating-point types: `f`/`d`/`D` (32-bit `float`, 64-bit `double`, `BigDecimal`)
+* `B`: binary data (`byte[]`)
+
+Additonal structured uniform types include: (TODO -- is this really beneficial?)
+
+* `O`: Objects
+* `A`: Arrays
+
+In addition, fallback type is:
+
+* `*` "Any" for mixed content; including case of (JSON) Objects
+
+Note that `null`s are not encoded as column values; they are considered "missing", regardless of whether explicit `null` is written or not, and missing values are exposed as `null`s.
 
 
