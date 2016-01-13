@@ -15,8 +15,21 @@ Both textual and binary encodings require use of leading marker; markers differ 
 * Textual format: marker of `SPA\n` (letters `S`, `P`, `A` followed by Unix linefeed)
 * Binary format: marker of `SPA\0` (letters `S`, `P`, `A` followed by "null byte")
 
+### Chunks, logical content
+
+Superstructure for chunks is, if thought of as JSON content (which is likely to be the "native" encoding for Textual Spade, since it is used for embedded Objects, Arrays?), a 
+
 ```
-Textual e
+// note: first, header line is NOT split across lines
+[[200, "siib", ["name","age","id","married"] ],
+  ^^ row count 
+      ^^^ column types, char per column
+                ^^^ column names
+ [ "Xp0fx...", "Bob", "Billy", "Helena", ... ]
+    ^^^ existence flags for column #1, encoded as base64
+                ^^^ all existing values for column #1 (no entry for 'missing')
+```
+
 
 
 
